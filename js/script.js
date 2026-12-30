@@ -3,9 +3,9 @@ const canvas = document.getElementById('poster');
 const ctx = canvas.getContext('2d');
 const W = 1080, H = 1350;
 
-// Empty frame coordinates (from analysis)
-const FRAME_X = 277, FRAME_Y = 679;
-const FRAME_W = 520, FRAME_H = 471;
+// Empty frame coordinates (measured from frame.png 1080x1350)
+const FRAME_X = 249, FRAME_Y = 566;
+const FRAME_W = 535, FRAME_H = 623;
 
 // State
 let userPhoto = null;
