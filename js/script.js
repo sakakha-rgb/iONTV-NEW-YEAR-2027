@@ -5,7 +5,7 @@ const W = 1080, H = 1350;
 
 // Empty frame coordinates (measured from frame.png 1080x1350)
 const FRAME_X = 249, FRAME_Y = 566;
-const FRAME_W = 535, FRAME_H = 623;
+const FRAME_W = 582, FRAME_H = 623;
 
 // State
 let userPhoto = null;
