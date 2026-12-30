@@ -1,0 +1,378 @@
+
+:root {
+    --gold-primary: #FFD700;
+    --gold-secondary: #FFA500;
+    --gold-light: #FFF8DC;
+    --dark-bg: #1a1a1a;
+    --dark-card: #2d2d2d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+/* Header Styles */
+.main-header {
+    padding: 20px 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold-primary);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    height: 60px;
+    width: auto;
+}
+
+.logo-text h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    margin: 0;
+}
+
+.logo-text h1 span {
+    color: #4a9eff;
+}
+
+.logo-text p {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin: 0;
+}
+
+.header-date {
+    font-size: 1.1rem;
+    color: var(--gold-primary);
+}
+
+.header-date i {
+    margin-right: 8px;
+}
+
+/* Frame Section */
+.frame-section {
+    padding: 60px 0;
+}
+
+.main-frame-wrapper {
+    position: relative;
+}
+
+.frame-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3);
+}
+
+.main-frame {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.frame-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+    padding: 40px 30px 30px;
+    text-align: center;
+}
+
+.overlay-content {
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+}
+
+@keyframes slideUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.person-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold-primary);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 5px;
+}
+
+.person-designation {
+    font-size: 1.3rem;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.overlay-line {
+    width: 100px;
+    height: 3px;
+    background: var(--gold-primary);
+    margin: 0 auto 15px;
+    border-radius: 2px;
+}
+
+.new-year-wish {
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+/* Edit Controls */
+.edit-controls {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #fff;
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--gold-primary);
+    color: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
+
+/* Buttons */
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+    border: none;
+    color: #000;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+    color: #000;
+}
+
+.btn-outline-gold {
+    border: 2px solid var(--gold-primary);
+    color: var(--gold-primary);
+    background: transparent;
+    padding: 10px 25px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold-primary);
+    color: #000;
+}
+
+/* Features Section */
+.features-section {
+    padding: 80px 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--gold-primary);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+.feature-card {
+    background: var(--dark-card);
+    padding: 40px 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold-primary);
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: var(--gold-primary);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.feature-card p {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* Social Share */
+.social-share {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    transform: scale(1.1);
+}
+
+.social-btn.facebook {
+    background: #3b5998;
+}
+
+.social-btn.whatsapp {
+    background: #25d366;
+}
+
+.social-btn.twitter {
+    background: #1da1f2;
+}
+
+/* Footer */
+.main-footer {
+    padding: 30px 0;
+    background: rgba(0, 0, 0, 0.5);
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold-primary);
+}
+
+/* Modal Styles */
+.modal-content {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.modal-title {
+    color: var(--gold-primary);
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+.form-label {
+    color: #ccc;
+}
+
+.form-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #fff;
+}
+
+.form-select:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--gold-primary);
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .person-name {
+        font-size: 1.8rem;
+    }
+
+    .person-designation {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .logo-text h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Animation for frame */
+.main-frame {
+    animation: frameGlow 3s ease-in-out infinite;
+}
+
+@keyframes frameGlow {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.1);
+    }
+}
