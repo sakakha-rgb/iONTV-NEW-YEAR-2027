@@ -1,243 +1,172 @@
+// Canvas Setup
+const canvas = document.getElementById('poster');
+const ctx = canvas.getContext('2d');
+const W = 1080, H = 1350;
 
-// Particles.js Configuration
-particlesJS("particles-js", {
-    particles: {
-        number: {
-            value: 80,
-            density: {
-                enable: true,
-                value_area: 800
-            }
-        },
-        color: {
-            value: "#FFD700"
-        },
-        shape: {
-            type: "circle",
-            stroke: {
-                width: 0,
-                color: "#000000"
-            }
-        },
-        opacity: {
-            value: 0.5,
-            random: true,
-            anim: {
-                enable: true,
-                speed: 1,
-                opacity_min: 0.1,
-                sync: false
-            }
-        },
-        size: {
-            value: 3,
-            random: true,
-            anim: {
-                enable: true,
-                speed: 2,
-                size_min: 0.1,
-                sync: false
-            }
-        },
-        line_linked: {
-            enable: true,
-            distance: 150,
-            color: "#FFD700",
-            opacity: 0.4,
-            width: 1
-        },
-        move: {
-            enable: true,
-            speed: 2,
-            direction: "none",
-            random: true,
-            straight: false,
-            out_mode: "out",
-            bounce: false
+// Empty frame coordinates (from analysis)
+const FRAME_X = 277, FRAME_Y = 679;
+const FRAME_W = 520, FRAME_H = 471;
+
+// State
+let userPhoto = null;
+let textColor = '#FFD700';
+
+// Load frame image
+const frame = new Image();
+frame.src = 'images/frame.png';
+
+// DOM Elements
+const photoInput = document.getElementById('photo');
+const zoom = document.getElementById('zoom');
+const xpos = document.getElementById('xpos');
+const ypos = document.getElementById('ypos');
+const nameInput = document.getElementById('personName');
+const desigInput = document.getElementById('personDesignation');
+const zoomVal = document.getElementById('zoomVal');
+
+// Draw Function
+function draw() {
+    ctx.clearRect(0, 0, W, H);
+    
+    // Draw background
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(0, 0, W, H);
+    
+    // Draw user photo clipped to frame area
+    if (userPhoto) {
+        ctx.save();
+        
+        // Create rounded rectangle clip
+        const radius = 20;
+        ctx.beginPath();
+        ctx.roundRect(FRAME_X, FRAME_Y, FRAME_W, FRAME_H, radius);
+        ctx.clip();
+        
+        // Calculate scale to fill frame
+        const scaleX = FRAME_W / userPhoto.width;
+        const scaleY = FRAME_H / userPhoto.height;
+        let scale = Math.max(scaleX, scaleY) * (zoom.value / 100);
+        
+        const dw = userPhoto.width * scale;
+        const dh = userPhoto.height * scale;
+        const dx = FRAME_X + (FRAME_W - dw) / 2 + Number(xpos.value);
+        const dy = FRAME_Y + (FRAME_H - dh) / 2 + Number(ypos.value);
+        
+        ctx.drawImage(userPhoto, dx, dy, dw, dh);
+        ctx.restore();
+    }
+    
+    // Draw frame on top
+    if (frame.complete && frame.naturalWidth) {
+        ctx.drawImage(frame, 0, 0, W, H);
+    }
+    
+    // Draw name and designation
+    const name = nameInput.value.trim();
+    const desig = desigInput.value.trim();
+    
+    if (name || desig) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        
+        // Background for text
+        const textY = 1250;
+        ctx.fillStyle = 'rgba(0,0,0,0.7)';
+        ctx.fillRect(100, textY - 60, W - 200, 120);
+        
+        // Name
+        if (name) {
+            ctx.font = 'bold 48px "Hind Siliguri", sans-serif';
+            ctx.fillStyle = textColor;
+            ctx.shadowColor = 'rgba(0,0,0,0.8)';
+            ctx.shadowBlur = 10;
+            ctx.fillText(name, W/2, textY);
         }
-    },
-    interactivity: {
-        detect_on: "canvas",
-        events: {
-            onhover: {
-                enable: true,
-                mode: "repulse"
-            },
-            onclick: {
-                enable: true,
-                mode: "push"
-            },
-            resize: true
-        },
-        modes: {
-            repulse: {
-                distance: 100,
-                duration: 0.4
-            },
-            push: {
-                particles_nb: 4
-            }
+        
+        // Designation
+        if (desig) {
+            ctx.font = '32px "Hind Siliguri", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowBlur = 5;
+            ctx.fillText(desig, W/2, textY + 50);
         }
-    },
-    retina_detect: true
-});
-
-// Update Frame with Name and Designation
-function updateFrame() {
-    const name = document.getElementById('nameInput').value || 'আপনার নাম';
-    const designation = document.getElementById('designationInput').value || 'আপনার পদবি';
-
-    document.getElementById('personName').textContent = name;
-    document.getElementById('personDesignation').textContent = designation;
-
-    // Add animation effect
-    const overlay = document.getElementById('overlayContent');
-    overlay.style.animation = 'none';
-    setTimeout(() => {
-        overlay.style.animation = 'slideUp 0.8s ease forwards';
-    }, 10);
-
-    // Show success message
-    showToast('নাম ও পদবি আপডেট হয়েছে!');
+        
+        ctx.restore();
+    }
+    
+    // Update zoom display
+    zoomVal.textContent = zoom.value + '%';
 }
 
-// Download Frame
-function downloadFrame() {
-    const frameContainer = document.querySelector('.frame-container');
+// Event Listeners
+frame.onload = draw;
 
-    html2canvas(frameContainer, {
-        useCORS: true,
-        scale: 2,
-        backgroundColor: null
-    }).then(canvas => {
-        const link = document.createElement('a');
-        link.download = 'ion-tv-newyear-2027.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+photoInput.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+        alert('অনুগ্রহ করে একটি ছবি নির্বাচন করুন।');
+        return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+        userPhoto = img;
+        URL.revokeObjectURL(url);
+        draw();
+    };
+    img.onerror = () => {
+        URL.revokeObjectURL(url);
+        alert('ছবিটি খোলা যায়নি।');
+    };
+    img.src = url;
+});
 
-        showToast('ফ্রেম ডাউনলোড হয়েছে!');
+[zoom, xpos, ypos].forEach(el => el.addEventListener('input', draw));
+[nameInput, desigInput].forEach(el => el.addEventListener('input', draw));
+
+// Text Color
+function setTextColor(color, btn) {
+    textColor = color;
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    draw();
+}
+
+// Download
+document.getElementById('download').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'ion-tv-newyear-2027.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+});
+
+// Reset
+document.getElementById('reset').addEventListener('click', () => {
+    zoom.value = 100;
+    xpos.value = 0;
+    ypos.value = 0;
+    nameInput.value = '';
+    desigInput.value = '';
+    userPhoto = null;
+    photoInput.value = '';
+    draw();
+});
+
+// Particles
+if (typeof particlesJS !== 'undefined') {
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: 60, density: { enable: true, value_area: 800 } },
+            color: { value: '#FFD700' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5, random: true },
+            size: { value: 3, random: true },
+            line_linked: { enable: true, distance: 150, color: '#FFD700', opacity: 0.3, width: 1 },
+            move: { enable: true, speed: 2 }
+        }
     });
 }
 
-// Share Functions
-function shareToFacebook() {
-    const url = encodeURIComponent(window.location.href);
-    const text = encodeURIComponent('আমার নতুন বছরের শুভেচ্ছা! #IONTV #HappyNewYear2027');
-    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`, '_blank');
-}
-
-function shareToWhatsApp() {
-    const text = encodeURIComponent('আমার নতুন বছরের শুভেচ্ছা! #IONTV #HappyNewYear2027');
-    window.open(`https://wa.me/?text=${text}`, '_blank');
-}
-
-function shareToTwitter() {
-    const text = encodeURIComponent('আমার নতুন বছরের শুভেচ্ছা! #IONTV #HappyNewYear2027');
-    window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
-}
-
-// Open Customizer
-function openCustomizer() {
-    const modal = new bootstrap.Modal(document.getElementById('customizeModal'));
-    modal.show();
-}
-
-// Apply Customization
-function applyCustomization() {
-    const textColor = document.getElementById('textColor').value;
-    const fontSize = document.getElementById('fontSize').value;
-    const position = document.getElementById('textPosition').value;
-
-    const nameEl = document.getElementById('personName');
-    const desigEl = document.getElementById('personDesignation');
-
-    nameEl.style.color = textColor;
-    desigEl.style.color = textColor;
-    nameEl.style.fontSize = fontSize + 'px';
-
-    const overlay = document.querySelector('.frame-overlay');
-    if (position === 'top') {
-        overlay.style.top = '0';
-        overlay.style.bottom = 'auto';
-        overlay.style.background = 'linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%)';
-    } else if (position === 'center') {
-        overlay.style.top = '50%';
-        overlay.style.bottom = 'auto';
-        overlay.style.transform = 'translateY(-50%)';
-        overlay.style.background = 'rgba(0,0,0,0.7)';
-    } else {
-        overlay.style.top = 'auto';
-        overlay.style.bottom = '0';
-        overlay.style.transform = 'none';
-        overlay.style.background = 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%)';
-    }
-
-    bootstrap.Modal.getInstance(document.getElementById('customizeModal')).hide();
-    showToast('কাস্টমাইজেশন প্রয়োগ হয়েছে!');
-}
-
-// Toast Notification
-function showToast(message) {
-    // Create toast element
-    const toast = document.createElement('div');
-    toast.className = 'toast-notification';
-    toast.innerHTML = `
-        <i class="fas fa-check-circle"></i>
-        <span>${message}</span>
-    `;
-
-    document.body.appendChild(toast);
-
-    // Animate in
-    setTimeout(() => {
-        toast.classList.add('show');
-    }, 100);
-
-    // Remove after 3 seconds
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => {
-            toast.remove();
-        }, 300);
-    }, 3000);
-}
-
-// Add toast styles dynamically
-const toastStyles = document.createElement('style');
-toastStyles.textContent = `
-    .toast-notification {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-        color: #000;
-        padding: 15px 25px;
-        border-radius: 50px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: 600;
-        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
-        transform: translateX(400px);
-        transition: transform 0.3s ease;
-        z-index: 9999;
-    }
-
-    .toast-notification.show {
-        transform: translateX(0);
-    }
-
-    .toast-notification i {
-        font-size: 1.2rem;
-    }
-`;
-document.head.appendChild(toastStyles);
-
-// Auto-update on input change
-document.getElementById('nameInput').addEventListener('input', updateFrame);
-document.getElementById('designationInput').addEventListener('input', updateFrame);
-
-// Initialize with animation
-window.addEventListener('load', () => {
-    document.getElementById('overlayContent').style.animation = 'slideUp 0.8s ease forwards';
-});
+// Initial draw
+draw();
