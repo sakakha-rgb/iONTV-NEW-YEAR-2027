@@ -3,23 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IOn TV - Happy New Year 2027</title>
+    <title>IOn TV - Happy New Year 2027 | নিজের ছবি দিয়ে পোস্টার তৈরি করুন</title>
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="IOn TV - Happy New Year 2027">
+    <meta property="og:description" content="নিজের ছবি দিয়ে নববর্ষের পোস্টার তৈরি করুন এবং ডাউনলোড করুন।">
+    <meta property="og:image" content="images/frame.png">
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Particle Background -->
     <div id="particles-js"></div>
-
-    <!-- Header Section -->
-    <header class="main-header">
+    
+    <header class="main-header py-3">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6">
                     <div class="logo-section">
-                        <img src="images/frame.png" alt="IOn TV Logo" class="logo-img">
+                        <img src="images/frame.png" alt="IOn TV" class="logo-img">
                         <div class="logo-text">
                             <h1>IOn <span>TV</span></h1>
                             <p>Inspired Together</p>
@@ -36,160 +40,110 @@
         </div>
     </header>
 
-    <!-- Main Frame Section -->
-    <section class="frame-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8 col-md-10">
-                    <div class="main-frame-wrapper">
-                        <div class="frame-container">
-                            <img src="images/frame.png" alt="Happy New Year 2027 Frame" class="main-frame" id="mainFrame">
-
-                            <!-- Overlay for Name and Designation -->
-                            <div class="frame-overlay">
-                                <div class="overlay-content" id="overlayContent">
-                                    <h2 class="person-name" id="personName">আপনার নাম</h2>
-                                    <p class="person-designation" id="personDesignation">আপনার পদবি</p>
-                                    <div class="overlay-line"></div>
-                                    <p class="new-year-wish">শুভ নববর্ষ ২০২৭</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Edit Controls -->
-                        <div class="edit-controls mt-4">
-                            <div class="row g-3">
-                                <div class="col-md-5">
-                                    <input type="text" class="form-control" id="nameInput" placeholder="আপনার নাম লিখুন" value="">
-                                </div>
-                                <div class="col-md-5">
-                                    <input type="text" class="form-control" id="designationInput" placeholder="আপনার পদবি লিখুন" value="">
-                                </div>
-                                <div class="col-md-2">
-                                    <button class="btn btn-gold w-100" onclick="updateFrame()">
-                                        <i class="fas fa-check"></i> সেভ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section (RTV Style) -->
-    <section class="features-section">
+    <main class="py-4">
         <div class="container">
             <div class="row">
-                <div class="col-12 text-center mb-5">
-                    <h2 class="section-title">নববর্ষ উদযাপন</h2>
-                    <p class="section-subtitle">আপনার প্রিয়জনদের সাথে শেয়ার করুন</p>
+                <div class="col-12 text-center mb-4">
+                    <h1 class="page-title">নিজের ছবি দিয়ে পোস্টার তৈরি করুন</h1>
+                    <p class="page-subtitle">ছবি আপলোড করুন, পজিশন ঠিক করুন, নাম ও পদবি যোগ করুন</p>
                 </div>
             </div>
+
             <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-download"></i>
-                        </div>
-                        <h3>ডাউনলোড করুন</h3>
-                        <p>আপনার ফ্রেমটি হাই কোয়ালিটিতে ডাউনলোড করুন</p>
-                        <button class="btn btn-outline-gold" onclick="downloadFrame()">
-                            <i class="fas fa-download"></i> ডাউনলোড
-                        </button>
+                <!-- Preview -->
+                <div class="col-lg-7">
+                    <div class="preview-container">
+                        <canvas id="poster" width="1080" height="1350"></canvas>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-share-alt"></i>
+
+                <!-- Controls -->
+                <div class="col-lg-5">
+                    <div class="control-panel">
+                        <!-- Photo Upload -->
+                        <div class="control-section">
+                            <label class="control-label">
+                                <i class="fas fa-image"></i> আপনার ছবি নির্বাচন করুন
+                            </label>
+                            <input type="file" id="photo" class="form-control file-input" accept="image/*">
                         </div>
-                        <h3>শেয়ার করুন</h3>
-                        <p>সোশ্যাল মিডিয়ায় শেয়ার করুন</p>
-                        <div class="social-share">
-                            <a href="#" class="social-btn facebook" onclick="shareToFacebook()">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="#" class="social-btn whatsapp" onclick="shareToWhatsApp()">
-                                <i class="fab fa-whatsapp"></i>
-                            </a>
-                            <a href="#" class="social-btn twitter" onclick="shareToTwitter()">
-                                <i class="fab fa-twitter"></i>
-                            </a>
+
+                        <!-- Zoom -->
+                        <div class="control-section">
+                            <label class="control-label">
+                                <i class="fas fa-search-plus"></i> Zoom: <span id="zoomVal" class="badge bg-gold">100%</span>
+                            </label>
+                            <input type="range" id="zoom" class="form-range" min="50" max="250" value="100">
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-palette"></i>
+
+                        <!-- Position -->
+                        <div class="control-section">
+                            <label class="control-label"><i class="fas fa-arrows-alt-h"></i> ডানে / বামে</label>
+                            <input type="range" id="xpos" class="form-range" min="-200" max="200" value="0">
                         </div>
-                        <h3>কাস্টমাইজ করুন</h3>
-                        <p>বিভিন্ন স্টাইলে কাস্টমাইজ করুন</p>
-                        <button class="btn btn-outline-gold" onclick="openCustomizer()">
-                            <i class="fas fa-palette"></i> কাস্টমাইজ
-                        </button>
+
+                        <div class="control-section">
+                            <label class="control-label"><i class="fas fa-arrows-alt-v"></i> উপরে / নিচে</label>
+                            <input type="range" id="ypos" class="form-range" min="-200" max="200" value="0">
+                        </div>
+
+                        <!-- Name -->
+                        <div class="control-section">
+                            <label class="control-label"><i class="fas fa-user"></i> আপনার নাম</label>
+                            <input type="text" id="personName" class="form-control custom-input" placeholder="যেমন: মোহাম্মদ আলী">
+                        </div>
+
+                        <div class="control-section">
+                            <label class="control-label"><i class="fas fa-briefcase"></i> আপনার পদবি</label>
+                            <input type="text" id="personDesignation" class="form-control custom-input" placeholder="যেমন: ব্যুরো চীফ, ঢাকা">
+                        </div>
+
+                        <!-- Text Color -->
+                        <div class="control-section">
+                            <label class="control-label"><i class="fas fa-palette"></i> টেক্সটের রঙ</label>
+                            <div class="color-options">
+                                <button class="color-btn active" style="background:#FFD700" onclick="setTextColor('#FFD700',this)"></button>
+                                <button class="color-btn" style="background:#FFF" onclick="setTextColor('#FFFFFF',this)"></button>
+                                <button class="color-btn" style="background:#FF6B6B" onclick="setTextColor('#FF6B6B',this)"></button>
+                                <button class="color-btn" style="background:#4ECDC4" onclick="setTextColor('#4ECDC4',this)"></button>
+                                <button class="color-btn" style="background:#95E1D3" onclick="setTextColor('#95E1D3',this)"></button>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="action-buttons mt-4">
+                            <button id="download" class="btn btn-gold btn-lg w-100 mb-3">
+                                <i class="fas fa-download"></i> ডাউনলোড করুন (PNG)
+                            </button>
+                            <button id="reset" class="btn btn-outline-gold w-100">
+                                <i class="fas fa-undo"></i> রিসেট
+                            </button>
+                        </div>
+
+                        <div class="privacy-note mt-3">
+                            <i class="fas fa-shield-alt"></i>
+                            <small>আপনার ছবি ব্রাউজারেই প্রসেস হয়, সার্ভারে আপলোড হয় না।</small>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="main-footer">
+    <footer class="main-footer py-4">
         <div class="container">
             <div class="row">
-                <div class="col-md-6">
-                    <p>&copy; 2027 IOn TV. সর্বস্বত্ব সংরক্ষিত।</p>
-                </div>
+                <div class="col-md-6"><p class="mb-0">&copy; 2027 IOn TV</p></div>
                 <div class="col-md-6 text-end">
-                    <div class="footer-links">
-                        <a href="#">প্রাইভেসি পলিসি</a>
-                        <a href="#">যোগাযোগ</a>
-                    </div>
+                    <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Customization Modal -->
-    <div class="modal fade" id="customizeModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">ফ্রেম কাস্টমাইজ করুন</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label">টেক্সটের রঙ</label>
-                        <input type="color" class="form-control form-control-color" id="textColor" value="#FFD700">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">ফন্ট সাইজ</label>
-                        <input type="range" class="form-range" id="fontSize" min="20" max="60" value="36">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">পজিশন</label>
-                        <select class="form-select" id="textPosition">
-                            <option value="bottom">নিচে</option>
-                            <option value="center">মাঝখানে</option>
-                            <option value="top">উপরে</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">বন্ধ করুন</button>
-                    <button type="button" class="btn btn-gold" onclick="applyCustomization()">প্রয়োগ করুন</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
